@@ -9,7 +9,7 @@
 | Y | | setJavaLangAccess | 0 | System.initPhase1| | All |
 | Y | | SystemProps.initProperties | 0 | System.initPhase1 | | All |
 | Y | | System.createProperties | 0 | System.initPhase1 | | All |
-| | Y | Initialize stdin, stdout, stderr | 0 | System.initPhase1 | | All |
+| Y | Y | Initialize stdin, stdout, stderr | 0 | System.initPhase1 | | All |
 | | Y | Terminator.setup | 0 | System.initPhase1 | | All |
 | | Y | VM.initializeOSEnvironment | 0 | System.initPhase1 | | No-op except on Windows |
 | Y | | add MainThread to ThreadGroup | 0 | System.initPhase1 | | All |

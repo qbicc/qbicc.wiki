@@ -33,7 +33,7 @@ The primary annotation for runtime initialization is `RuntimeAspect`.  This anno
 
 To allow us to "externally" modify JDK core classes for qbicc, we have developed an annotation-driven patcher infrastructure. The patcher allows the declaration of patch classes that add, remove, and modify the methods and fields of an existing class.  This modification includes the replacement of the `<clinit>` method and the declaration of multiple `RuntimeAspect` patch classes.
 
-The best way to explore what is possible with the patcher is to examine the `java.base/src` directory in the qbicc-class-library project. It makes extensive use of the patcher annotations to adapt the core JDK classes to qbicc while still allowing us to consume the upstream OpenJDK code base via an unmodified git submodule.
+The best way to explore what is possible with the patcher is to examine the [java.base/src](https://github.com/qbicc/qbicc-class-library/tree/17.x/java.base/src/main) directory in the qbicc-class-library project. It makes extensive use of the patcher annotations to adapt the core JDK classes to qbicc while still allowing us to consume the upstream OpenJDK code base via an unmodified git submodule.
 
 ## Design Alternatives
 

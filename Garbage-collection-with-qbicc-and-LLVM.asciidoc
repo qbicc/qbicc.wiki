@@ -1,0 +1,68 @@
+## The stack map
+
+LLVM records important information about call sites in the _stack map_.footnote:stackmaps[https://llvm.org/docs/StackMaps.html#stackmap-section] The stack map comprises a sequence of records that describe, among other things, the live values and their locations at a particular call site.
+
+### Format and handling
+
+For each function, the stack map contains:footnote:stack-map-format[https://llvm.org/docs/StackMaps.html#stack-map-format]
+
+* The base address of the function, expressed as a relative offset into the code section of the corresponding object file
+* The stack size of the function, if it is statically known
+* A sequence of records for that function
+
+Each stack map record contains:
+
+* A numeric identifier which is used to correlate the record to a call site
+* The offset of the call site from the base address of the function, in bytes
+* A sequence of locations of live values
+* A sequence of "live-out" locations, indicating which registers are live across the call site
+
+Each location record contains all of the following:
+
+* A location, encoded as one of:
+    * A constant value (for example, if the value is known to be `null`)
+    * A DWARF register number (the live value is held directly in a register)
+    * A register number and direct offset (for example, to directly encode the address of a stack allocation as a live value)
+    * A register number and indirect offset (for example, to encode the location of a value on the stack)
+* The value size (this can, for example, indicate how much of a register contains useful data, though in our case we should always be able to rely on our type information)
+
+### Generation
+
+There are a number of LLVM intrinsics which can cause the generation of a stack map:
+
+* `llvm.experimental.stackmap` footnote:[https://llvm.org/docs/StackMaps.html#llvm-experimental-stackmap-intrinsic]
+* `llvm.experimental.patchpoint.*` footnote:[https://llvm.org/docs/StackMaps.html#llvm-experimental-patchpoint-intrinsic]
+* `llvm.experimental.gc.statepoint.*` footnote:[https://llvm.org/docs/LangRef.html#llvm-experimental-gc-statepoint-intrinsic] footnote:statepoints[https://llvm.org/docs/Statepoints.html]
+
+The `.stackmap` intrinsic acts as a simple function call, and emits a stack map at the point where the intrinsic is emitted. A numeric identifier is passed to the intrinsic which allows the stack map entry to be correlated with the call site. The live values are explicitly passed in to the intrinsic in a variable argument list; the locations of each of these values is then recorded into the stack map. It also supports a "shadow bytes" argument, which reserves a space after the intrinsic call where destructive patching may occur. The compiler ensures that the space may safely be overwritten by code generators. We do not utilize this capability in qbicc.
+
+The `.patchpoint` intrinsic is similar to the `.stackmap` intrinsic, except that it wraps a function call site, whereas a `.stackmap` call does not correspond to any particular location in the program other than what can be known from control flow dependencies. The function to call, and its arguments, are passed as arguments to the `.patchpoint` intrinsic in addition to the above information; the backend will emit a simple function call as if there was no `.patchpoint` intrinsic. Otherwise the rules and capabilities are the same: a numeric ID can be assigned, the live values are passed in, and shadow bytes may be reserved.
+
+The `.statepoint` intrinsic is similar to `.patchpoint`, except that in addition to wrapping the function call site, it also wraps the function return value and all live values into a single "token" return value (a typeless value type in LLVM). A secondary set of intrinsics, including `llvm.experimental.gc.result` and `llvm.experimental.gc.relocate`, are used in LLVM IR to get the return value of the function call, and to recover relocated versions of each live value. The original, non-relocated versions of relocated values must not be used after a `.statepoint` call.
+
+A new SSA value is needed by LLVM after a relocation because relocating a pointer (or in our case, reference) value will alter the bit pattern of its representation or may violate other assumptions that LLVM may hold about the value or what it points to. A fundamentally GC-aware system like qbicc, HotSpot, OpenJ9, etc. would generally not suffer from this problem because the knowledge that a value may be relocated would be implicit in their handling, so such assumptions would never be made, allowing the original value representation to flow through the SSA (or similar) graph.
+
+### "RewriteStatePointsForGC" and address space 1
+
+The `RewriteStatePointsForGC` pass, colloquially known as "RS4GC", processes LLVM IR and transforms plain function calls into `.statepoint`-wrapped calls. All calls are wrapped unless the called function _and_ call site are annotated with the `"gc-leaf-function"` attribute.footnote:citation-needed[citation needed] Relocations are automatically handled.
+
+Values are considered "live" based on an algorithm internal to the RS4GC pass. However, the only values that are registered as relocatable to the `.statepoint` intrinsic are values which have a pointer type where the pointer exists in address space 1, or `addrspace(1)`. Therefore, in order to use this pass, all reference values must be encoded as `addrspace(1)` pointers.
+
+### Compatibility
+
+Stack maps in LLVM are only supported for selected 64-bit platforms.footnote:llvm-sm-compat[https://llvm.org/docs/StackMaps.html#supported-architectures] It is possible to implement the stack map functionality for other platforms, including 32-bit platforms, however this would require a contribution to the upstream LLVM project.
+
+Note that since WASM does not support GC, and the WASM backend of LLVM does not support GC features or stack maps, none of this may be used with WASM code generation at present.
+
+## Processing in qbicc
+
+We presently use this functionality in qbicc in this sequence:
+
+* Generate `.ll` file for a class
+* Use the LLVM `opt` command to run the RS4GC pass on the `.ll` file, resulting in the `_opt.bc` file
+* Compile the `_opt.bc` file into an object `.o` file
+* Access the `.o` file to read the stack map section, encoded as described above
+* Compile the stack map information into a qbicc-specific method data record format
+* Emit all method data records into a single `.o` file
+* Strip the stack map sections from all other `.o` files
+* Link all of the `.o` files into the final executable

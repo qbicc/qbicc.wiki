@@ -15,6 +15,7 @@ This is a continually updated listing of relevant and interesting documents (and
 * [Testing Flow Graph Reducibility](https://core.ac.uk/download/pdf/82032035.pdf) by Robert Endre Tarjan
 * [Combining Analyses, Combining Optimizations](https://scholarship.rice.edu/bitstream/handle/1911/16807/9610626.PDF?sequence=1&isAllowed=y) by Cliff Click (not OCR'd)
 * [Copy-and-Patch Compilation](https://arxiv.org/pdf/2011.13127.pdf) by Haoran Xu, Fredrik Kjolstad
+* [Computing Liveness Sets for SSA-Form Programs](https://hal.inria.fr/inria-00558509v2/document) by Florian Brandner, Benoit Boissinot, Alain Darte, Benoît Dupont de Dinechin, Fabrice Rastello
 
 ### JVM
 

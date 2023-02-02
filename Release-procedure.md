@@ -121,3 +121,17 @@ $ git push upstream HEAD:main 0.123.0
 ## Cleanup
 
 Don't forget to check out your desired branch again.
+
+## Maven deploy fails with module error
+
+The current Maven deployment plugin needs access to some JDK internal classes.
+In order to facilitate this, in your local checkout create a file named `.mvn/jvm.config` with the following content:
+
+```
+--add-opens java.base/java.util=ALL-UNNAMED
+--add-opens java.base/java.lang.reflect=ALL-UNNAMED
+--add-opens java.base/java.text=ALL-UNNAMED
+--add-opens java.desktop/java.awt.font=ALL-UNNAMED
+```
+
+This will prevent the deployment from immediately failing with an error.

@@ -18,6 +18,8 @@ This is a continually updated listing of relevant and interesting documents (and
 * [Computing Liveness Sets for SSA-Form Programs](https://hal.inria.fr/inria-00558509v2/document) by Florian Brandner, Benoit Boissinot, Alain Darte, Benoît Dupont de Dinechin, Fabrice Rastello
 * [An Improvement to Bottom-up Tree Pattern Matching](https://dl.acm.org/doi/pdf/10.1145/41625.41640) by David R. Chase
 * [Beyond Relooper: recursive translation of unstructured control flow to structured control flow](https://dl.acm.org/doi/abs/10.1145/3547621) by Norman Ramsey and related project [Waffle](https://github.com/cfallin/waffle) by Chris Fallin
+* [Register Allocation for Programs in SSA Form](https://publikationen.bibliothek.kit.edu/1000007166/6532) by Sebastian Hack
+* [SSA Elimination After Register Allocation](http://compilers.cs.ucla.edu/fernando/publications/papers/CC09.pdf) by Fernando Magno Quintão Pereira, Jens Palsberg
 
 ### JVM
 

@@ -85,3 +85,4 @@ This is a continually updated listing of relevant and interesting documents (and
 * :tv: [The Coffee Compiler Club](https://www.youtube.com/channel/UCbutMk6cKrH8q4sJyQHGPVQ) (ongoing video series) by Cliff Click and various others
 * [Initialize Once, Start Fast: Application Initialization at Build Time](http://www.christianwimmer.at/Publications/Wimmer19a/Wimmer19a.pdf) by Christian Wimmer, Codrut Stancu, Peter Hofer, Vojin Jovanovic, Paul Wögerer, Peter B. Kessler, Oleg Pliss, Thomas Würthinger
 * [GraalVM Publications](https://www.graalvm.org/community/publications/) by various authors
+* [An Optimization-Driven Incremental Inline Substitution Algorithm for Just-in-Time Compilers](http://aleksandar-prokopec.com/resources/docs/prio-inliner-final.pdf) by Aleksandar Prokopec, Gilles Duboscq, David Leopoldseder, and Thomas Würthinger

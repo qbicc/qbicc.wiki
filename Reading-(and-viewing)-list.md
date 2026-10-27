@@ -11,6 +11,7 @@ This is a continually updated listing of relevant and interesting documents (and
     * [Part 3](http://cliffc.org/blog/2012/03/24/too-much-theory-part-3/)
 * [No More Gotos: ...](https://net.cs.uni-bonn.de/fileadmin/ag/martini/Staff/yakdan/dream_ndss2015.pdf) by Khaled Yakdan, Sebastian Eschweiler, Elmar Gerhards-Padilla, Matthew Smith
 * [A Fast Algorithm for Finding Dominators in a Flowgraph](https://www.cc.gatech.edu/~harrold/6340/cs6340_fall2009/Readings/lengauer91jul.pdf) by Thomas Lengauer and Robert Endre Tarjan (here's [another link](https://www.cs.princeton.edu/courses/archive/fall03/cs528/handouts/a%20fast%20algorithm%20for%20finding.pdf))
+* [A Simple, Fast Dominance Algorithm](https://www.cs.tufts.edu/~nr/cs257/archive/keith-cooper/dom14.pdf) by Keith D. Cooper, Timothy J. Harvey, and Ken Kennedy
 * [SSA-based reduction of operator strength](https://scholarship.rice.edu/bitstream/handle/1911/13912/1360124.PDF) Christopher Allen Vick (pages 11-15, "Find Loops", is specifically of interest)
 * [Testing Flow Graph Reducibility](https://core.ac.uk/download/pdf/82032035.pdf) by Robert Endre Tarjan
 * [Combining Analyses, Combining Optimizations](https://scholarship.rice.edu/bitstream/handle/1911/16807/9610626.PDF?sequence=1&isAllowed=y) by Cliff Click (not OCR'd)
